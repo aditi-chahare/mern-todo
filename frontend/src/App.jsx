@@ -23,7 +23,7 @@ function App() {
 
   const getTodos = async () => {
     const res = await axios.get(
-      "http://13.200.253.243:5000/todos"
+      "http://13.126.130.55:5000/todos"
     );
 
     setTodos(res.data);
@@ -38,7 +38,7 @@ function App() {
 
     if (editId) {
       await axios.put(
-        `http://13.200.253.243:5000/update/${editId}`,
+        `http://13.126.130.55:5000/update/${editId}`,
         {
           title,
           description,
@@ -48,7 +48,7 @@ function App() {
       setEditId(null);
     } else {
       await axios.post(
-        "http://13.200.253.243:5000/add",
+        "http://13.126.130.55:5000/add",
         {
           title,
           description,
@@ -64,7 +64,7 @@ function App() {
 
   const deleteTodo = async (id) => {
     await axios.delete(
-      `http://13.200.253.243:5000/delete/${id}`
+      `http://13.126.130.55:5000/delete/${id}`
     );
 
     getTodos();
@@ -72,7 +72,7 @@ function App() {
 
   const completeTodo = async (id) => {
     await axios.put(
-      `http://13.200.253.243:5000/complete/${id}`
+      `http://13.126.130.55:5000/complete/${id}`
     );
 
     getTodos();
